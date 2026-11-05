@@ -1,0 +1,24 @@
+header {
+    background-color: var(--hovedfarge);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-inline: 10px;
+}
+
+header h1 {
+    margin: 0;
+    color: white;
+    padding: 10px;
+    font-family: "Cinzel", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 2.6rem;
+    letter-spacing: 1px;
+}
+
+#headerlogo {
+    width: 50px;
+    height: 50px;
+}

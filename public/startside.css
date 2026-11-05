@@ -79,6 +79,7 @@ button:nth-child(2n-1) {
 button:nth-child(2n-1):hover {
     background-color: var(--aksent_gronn_lys);
     border-color: var(--aksent_gronn_lys);
+    cursor: pointer;
 }
 
 button:nth-child(2n) {
