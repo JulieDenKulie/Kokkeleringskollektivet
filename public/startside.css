@@ -69,6 +69,7 @@ button {
     padding: 10px;
     font-weight: bold;
     font-family: 'Times New Roman', Times, serif;
+    color: black;
 }
 
 button:nth-child(2n-1) {
