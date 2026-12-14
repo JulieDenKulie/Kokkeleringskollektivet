@@ -17,7 +17,7 @@
     </header>
     <main>
         <div id="kalender-container">
-            <h1>Velkommen, </h1>
+            <h1 id="velkommen-tekst">Velkommen tilbake!</h1>
             <div id="ukeplan">
                 <table id="middagstabell">
                     <tr>
@@ -43,6 +43,7 @@
                 </table>
             </div>
             <button id="redigeringsknapp">⚙ Rediger</button>
+            <button id="handlelisteknapp">☰ Generer handleliste</button>
         </div>
         <div id="trekant"></div>
     </main>
@@ -77,9 +78,13 @@
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 console.log("Brukeren er logget inn:", user);
+                let visningsnavn = user.displayName;
+                if (visningsnavn) {
+                    console.log(visningsnavn)
+                };
             } else {
                 console.log("Ingen bruker logget inn for øyeblikket.");
-            }
+            };
         });
     </script>
 </body>
