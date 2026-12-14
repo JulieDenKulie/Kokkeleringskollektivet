@@ -31,7 +31,7 @@ main {
     font-optical-sizing: auto;
     font-weight: 900;
     font-style: normal;
-    font-size: 2rem;
+    font-size: 1.8vw;
 }
 #logo {
     flex-direction: column;
@@ -61,8 +61,7 @@ main {
 }
 
 #handtak img {
-    width: 40vh;
-    height: 20vh;
+    height: 27vh;
 }
 
 button {
@@ -94,4 +93,27 @@ button:nth-child(2n):hover {
 
 button:hover {
     transform: translateY(-2px);
+}
+
+@media (max-width: 1000px) {
+    main {
+        grid-template-rows: 2fr 1fr;
+        grid-template-columns: 1fr;
+        height: 100vh;
+        width: 100%;
+        padding: 2%;
+    }
+    #handtak {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+    }
+    #handtak img {
+        rotate: calc(90deg);
+        width: 30vh;
+        height: auto;
+    }
+    #nettsidetittel {
+        font-size: 2.8vw;
+    }
 }
