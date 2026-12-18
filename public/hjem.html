@@ -14,6 +14,38 @@
     <header>
         <a href="hjem.html"><img id="headerlogo" src="./bilder/kokkehatt2.png" alt="logo"></a>
         <h1>KOKKELERINGSKOLLEKTIVET</h1>
+        <div id="dropdown-meny">
+            <!-- dropdownknapp -->
+            <img id="menyikon" src="./bilder/menyikon.png" alt="burger-meny">
+            <!-- lenkene inni dropdown-menyen -->
+            <nav id="dropdown-container">
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Profil</p>
+                    <p class="dropdown-element-underoverskrift">Profiloversikt, venner</p>
+                </a>
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Oppskrifter</p>
+                    <p class="dropdown-element-underoverskrift">Egne oppskrifter, lagrede oppskrifter, andres oppskrifter</p>
+                </a>
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Handlelister</p>
+                    <p class="dropdown-element-underoverskrift">Lagrede handlelister</p>
+                </a>
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Matinventar</p>
+                    <p class="dropdown-element-underoverskrift">Oversikt over egne varer</p>
+                </a>
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Innstillinger</p>
+                    <p class="dropdown-element-underoverskrift">Rediger profil, rediger preferanser</p>
+                </a>
+                <a href="#" class="dropdown-element">
+                    <p class="dropdown-element-overskrift">Logg ut</p>
+                    <p class="dropdown-element-underoverskrift">Gå tilbake til startskjermen</p>
+                </a>
+            </nav>
+        </div>
+        
     </header>
     <main>
         <div id="kalender-container">
@@ -42,8 +74,8 @@
                     </tr>
                 </table>
             </div>
-            <button id="redigeringsknapp">⚙ Rediger</button>
-            <button id="handlelisteknapp">☰ Generer handleliste</button>
+            <button id="redigeringsknapp" class="ukeplan-knapp">⚙ Rediger</button>
+            <button id="handlelisteknapp"class="ukeplan-knapp">☰ Generer handleliste</button>
         </div>
         <div id="trekant"></div>
     </main>
@@ -80,9 +112,7 @@
                 console.log("Brukeren er logget inn:", user);
                 let visningsnavn = user.displayName;
                 if (visningsnavn) {
-                    console.log(visningsnavn)
                     let fornavn = visningsnavn.split(" ")[0];
-                    console.log(fornavn)
                     let velkommentekst = document.getElementById("velkommen-tekst");
                     velkommentekst.innerHTML = 'Velkommen tilbake, ' + fornavn + "!";
                 };
@@ -90,6 +120,54 @@
                 console.log("Ingen bruker logget inn for øyeblikket.");
             };
         });
+
+        // lukker dropdownmeny når man trykker på skjermen
+        function lukkMeny() {
+            if (!event.target.matches('#menyikon')) {
+                if (document.getElementById("menyikon").src.match("./bilder/bestikkryss.png")) {
+                    document.getElementById("dropdown-container").style.display = "none";
+                    document.getElementById("menyikon").src = "./bilder/menyikon.png";
+                }
+            }
+        };
+
+        // gjør dropdown-elementene synlige og endrer meny-ikon når menyknappen trykkes
+        function droppNed(){
+            document.getElementById("dropdown-container").style.display = "block";
+            // endrer menyknapp når man trykker på den
+            if (document.getElementById("menyikon").src.match("./bilder/menyikon.png")){
+                document.getElementById("menyikon").src = "./bilder/bestikkryss.png";
+            } else {
+                document.getElementById("menyikon").src = "./bilder/menyikon.png";
+                document.getElementById("dropdown-container").style.display = "none";
+            }
+            finnDropdownHoyde()
+        };
+
+        let menyknappEl = document.getElementById("menyikon")
+        menyknappEl.addEventListener("click", droppNed)
+
+        // endrer høyde på dropdown basert på skjermhøyde
+        function finnDropdownHoyde(){
+            let headerHoyde = document.querySelector("header").offsetHeight
+            let skjermplass = window.innerHeight - headerHoyde;
+            let r = document.querySelector(':root');
+            let antallLenker = 0
+            let hoyde_dropdown = 0
+            for (let lenke of document.getElementsByClassName("dropdown-element")) {
+                antallLenker += 1
+                hoyde_dropdown += lenke.getBoundingClientRect().height
+            }
+            if (skjermplass < hoyde_dropdown){
+                // gjør dropdownhøyden til gjenværende høyde på skjermen om den er lengre, slik at man kan scrolle
+                r.style.setProperty('--hoyde_dropdown', skjermplass);
+            } else {
+                r.style.setProperty('--hoyde_dropdown', hoyde_dropdown);
+            }
+        }
+
+        window.addEventListener("resize", finnDropdownHoyde);
+        window.addEventListener("click", lukkMeny);
     </script>
 </body>
 </html>

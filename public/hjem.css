@@ -1,7 +1,7 @@
 header {
     background-color: var(--hovedfarge);
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 50px auto 75px;
     align-items: center;
     padding-inline: 10px;
     position: fixed;
@@ -32,11 +32,82 @@ header h1 {
     letter-spacing: 1px;
 }
 
-#headerlogo {
+@media (max-width: 900px) {
+    header h1 {
+        font-size: 4.6vw;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        grid-template-columns: auto 75px;
+    }
+    header h1 {
+        display: none;
+    }
+}
+
+#headerlogo, #menyikon {
     width: 50px;
     height: 50px;
 }
 
+#menyikon {
+    padding-right: 30px;
+    padding-top: 15px;
+}
+#menyikon:hover {
+    cursor: pointer;
+}
+/* setter høyde på hovedinndeling til dropdown i header */
+#dropdown-meny{
+    height: 80px;
+}
+/* utforming av dropdown-boksen */
+#dropdown-container{
+    display: none;
+    position: absolute;
+    background-color: white;
+    width: 240px;
+    right: 20px;
+    top: 80px;
+    height: calc(var(--hoyde_dropdown) * 1px); /* høyden settes til skjermhøyden hvis dropdownen går under */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    overflow: auto;
+    -ms-overflow-style: none;  /* skjuler scrollebar for IE og Edge */
+    scrollbar-width: none;  /* for Firefox */
+}
+/* skjuler scrollebar på dropdown for Chrome, Safari og Opera */
+.dropdown-elementer::-webkit-scrollbar {
+    display: none;
+}
+.dropdown-element {
+    text-decoration: none;
+    color: black;
+    display: block;
+    padding: 10px;
+}
+.dropdown-element p{
+    margin: 0px;
+}
+.dropdown-element-overskrift {
+    font-weight: 1000;
+    font-size: 1.1rem;
+}
+.dropdown-element:hover {
+    background-color: var(--lys_graa);
+}
+@media (max-width: 300px) {
+    #dropdown-container {
+        width: 100%;
+        right: auto;
+        left: 0;
+    }
+    .dropdown-element {
+        padding-right: 30px;
+    }
+}
 /* setter størrelse og plassering til bakgrunn på underoverskrift til de ulike sidene (ikke index) */
 #kalender-container {
     position: relative;
@@ -66,8 +137,9 @@ header h1 {
 
 #middagstabell th, #middagstabell td {
     padding: 5px;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     width: 150px;
+    height: 30px;
 }
 
 #middagstabell th {
@@ -75,7 +147,7 @@ header h1 {
 }
 
 #middagstabell td {
-    background-color: #e9e9e9;
+    background-color: var(--lys_graa);
 }
 
 #middagstabell th:nth-child(1) {
@@ -90,10 +162,15 @@ header h1 {
     background-color: var(--aksent_gronn_lys);
 }
 
-#redigeringsknapp {
+.ukeplan-knapp {
     background-color: var(--hovedfarge);
     color: white;
     padding: 6px;
     margin-left: 5px;
     border: none;
+    border-radius: 5px;
+}
+.ukeplan-knapp:hover {
+    cursor: pointer;
+    background-color: var(--hovedfarge_lys);
 }

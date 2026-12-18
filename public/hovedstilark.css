@@ -1,11 +1,14 @@
 :root {
     --hovedfarge: #912e1f;
+    --hovedfarge_lys: #bb3b28;
     --bakgrunnsfarge: #EDC79B;
     --aksent_gronn: #63A375;
     --aksent_gronn_lys: #90C09D;
     --aksent_blaa: #92AFD7;
     --aksent_blaa_lys: #C0D3ED;
     --dyp_gronn: #1F2F16;
+    --lys_graa: #e9e9e9;
+    --hoyde_dropdown: 0;
 }
 
 body {
