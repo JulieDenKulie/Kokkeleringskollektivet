@@ -1,0 +1,92 @@
+header h1 {
+    margin: 0;
+    color: white;
+    padding: 10px;
+    font-family: "Cinzel", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 2.6rem;
+    letter-spacing: 1px;
+}
+header a {
+    text-decoration: none;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    header h1 {
+        font-size: 4.6vw;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        grid-template-columns: auto 75px;
+    }
+    header h1 {
+        display: none;
+    }
+}
+
+#headerlogo, #menyikon {
+    width: 50px;
+    height: 50px;
+}
+
+#menyikon {
+    padding-right: 30px;
+    padding-top: 15px;
+}
+#menyikon:hover {
+    cursor: pointer;
+}
+/* setter høyde på hovedinndeling til dropdown i header */
+#dropdown-meny{
+    height: 80px;
+}
+/* utforming av dropdown-boksen */
+#dropdown-container{
+    display: none;
+    position: absolute;
+    background-color: white;
+    width: 240px;
+    right: 20px;
+    top: 80px;
+    height: calc(var(--hoyde_dropdown) * 1px); /* høyden settes til skjermhøyden hvis dropdownen går under */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    overflow: auto;
+    -ms-overflow-style: none;  /* skjuler scrollebar for IE og Edge */
+    scrollbar-width: none;  /* for Firefox */
+}
+/* skjuler scrollebar på dropdown for Chrome, Safari og Opera */
+.dropdown-elementer::-webkit-scrollbar {
+    display: none;
+}
+.dropdown-element {
+    text-decoration: none;
+    color: black;
+    display: block;
+    padding: 10px;
+}
+.dropdown-element p{
+    margin: 0px;
+}
+.dropdown-element-overskrift {
+    font-weight: 1000;
+    font-size: 1.1rem;
+}
+.dropdown-element:hover {
+    background-color: var(--lys_graa);
+}
+@media (max-width: 300px) {
+    #dropdown-container {
+        width: 100%;
+        right: auto;
+        left: 0;
+    }
+    .dropdown-element {
+        padding-right: 30px;
+    }
+}
